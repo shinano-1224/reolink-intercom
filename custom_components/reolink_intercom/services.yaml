@@ -1,0 +1,9 @@
+hangup:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            integration: reolink
+            domain: camera

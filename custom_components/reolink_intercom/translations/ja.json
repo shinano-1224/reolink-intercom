@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "addon_not_found": {
+        "title": "Reolink Intercom アドオンが見つかりません",
+        "description": "公式リポジトリから、またはローカルアドオンとして Reolink Intercom 1.1.3 をインストールしてください。1.1.2 にも対応しています。未設定の場合はアドオンを停止したまま再試行してください。アドオンで設定済みのカメラは手動で連携できます。",
+        "menu_options": {
+          "user": "自動設定を再試行",
+          "manual": "手動で設定する"
+        }
+      },
+      "no_cameras": {
+        "title": "連携できる Reolink カメラがありません",
+        "description": "Reolink 統合にカメラを追加し、カメラと来訪者センサーを有効にしてください。連携可能なデバイスだけが表示されます。",
+        "menu_options": {
+          "user": "自動設定を再試行",
+          "manual": "手動で設定する"
+        }
+      },
+      "select_cameras": {
+        "title": "Reolink カメラを選択",
+        "description": "Reolink Intercom で使うカメラを選択してください。各カメラは同じデバイスの来訪者センサーと組み合わせて使います。",
+        "data": {
+          "cameras": "Reolink カメラ",
+          "manual_setup": "手動で設定する"
+        }
+      },
+      "confirm": {
+        "title": "カメラの設定内容を確認",
+        "description": "**{addon_name}**（スラッグ `{addon_slug}`、ホスト `{addon_host}`、メディア通信用 IP アドレス `{ice_ip}`）\n\nSupervisor が確認した配布元は `{addon_origin}` です。\n\n{mappings}\n\n承認すると、選択したカメラの Reolink ユーザー名とパスワードがこのアドオンに送信されます。セットアップ中にアドオンが起動または再起動し、設定済みのカメラ ID が使われる場合があります。",
+        "data": {
+          "confirm": "カメラの認証情報を送信して連携する",
+          "dashboard": "インターホンのダッシュボードを作成",
+          "blueprint": "来訪通知のブループリントをインストール",
+          "manual_setup": "手動で設定する"
+        },
+        "data_description": {
+          "dashboard": "Home Assistant で来訪に応答できるように、インターホンのダッシュボードを追加します。",
+          "blueprint": "ブループリントをインストールします。通知を受け取るには、このブループリントから自動化を作成し、通知先の端末を選択してください。"
+        }
+      },
+      "manual": {
+        "title": "カメラを手動で連携",
+        "data": {
+          "camera_entity_id": "Reolink カメラ",
+          "visitor_entity_id": "Reolink の来訪者センサー",
+          "camera_id": "アドオンのカメラ ID",
+          "addon_slug": "アドオンのスラッグ",
+          "host": "アドオンの内部ホスト名",
+          "control_token": "制御トークン"
+        },
+        "data_description": {
+          "control_token": "アドオンの設定で指定した制御トークンを入力してください。"
+        },
+        "description": "先にインストール済みのローカルアドオン、または公式リポジトリからインストールした Reolink Intercom アドオンでカメラを設定してください。その後、Supervisor のスラッグ、内部ホスト名、制御トークンを入力してください。"
+      },
+      "reconfigure": {
+        "title": "Reolink カメラの連携設定を変更",
+        "data": {
+          "camera_entity_id": "Reolink カメラ",
+          "visitor_entity_id": "Reolink の来訪者センサー",
+          "camera_id": "アドオンのカメラ ID",
+          "addon_slug": "アドオンのスラッグ",
+          "host": "アドオンの内部ホスト名",
+          "control_token": "制御トークン"
+        },
+        "data_description": {
+          "control_token": "アドオンのスラッグやホスト名を変更する場合は、制御トークンを入力してください。同じアドオンであることが確認できれば、空欄のまま現在のトークンを使えます。"
+        }
+      },
+      "reconfigure_group": {
+        "title": "インターホンのグループ設定を変更",
+        "description": "連携済みのカメラで共通のダッシュボードとブループリントの設定を選択してください。",
+        "data": {
+          "dashboard": "インターホンのダッシュボードを作成",
+          "blueprint": "来訪通知のブループリントをインストール"
+        },
+        "data_description": {
+          "dashboard": "Home Assistant で来訪に応答できるように、インターホンのダッシュボードを追加します。",
+          "blueprint": "ブループリントをインストールします。通知を受け取るには、このブループリントから自動化を作成し、通知先の端末を選択してください。"
+        }
+      }
+    },
+    "error": {
+      "invalid_camera": "既存の Reolink デバイスから有効なカメラを選択してください。",
+      "invalid_visitor": "同じ Reolink デバイスの有効な来訪者センサーを選択してください。",
+      "invalid_camera_id": "英小文字、数字、ハイフンを使ったカメラ ID を入力してください。",
+      "camera_not_found": "このカメラ ID はアドオンの一覧にありません。",
+      "invalid_addon_slug": "インストール済みのアドオンの Supervisor スラッグを入力してください。ローカルアドオンは local_reolink_intercom、公式リポジトリのアドオンは 8 文字のリポジトリ ID で始まるスラッグです。",
+      "invalid_host": "アドオンの内部ホスト名を入力してください。Supervisor スラッグのアンダースコアをすべてハイフンに置き換えたものです。",
+      "untrusted_target": "Supervisor が Reolink Intercom アドオンを確認できませんでした。スラッグとホスト名が、インストール済みのローカルアドオンまたは公式リポジトリのアドオンと一致していることを確認してください。",
+      "invalid_token": "空白を含まない表示可能な ASCII 文字で、32 文字以上の制御トークンを入力してください。",
+      "invalid_auth": "アドオンが認証を拒否しました。アドオンの設定を確認して再試行してください。",
+      "cannot_connect": "Reolink Intercom アドオンに接続できませんでした。",
+      "no_selection": "Reolink カメラを 1 台以上選択してください。",
+      "confirmation_required": "続行するには、カメラの認証情報の送信を承認してください。",
+      "blueprint_requires_dashboard": "来訪通知からカメラの画面を開けるように、インターホンのダッシュボードを有効にしてください。",
+      "conflict": "選択したカメラ、またはそのカメラ ID はすでに Reolink Intercom に連携されています。",
+      "busy": "アドオンは処理中です。しばらくしてから再試行してください。",
+      "setup_failed": "アドオンが設定を完了できませんでした。再試行するか、カメラを手動で設定してください。"
+    },
+    "abort": {
+      "already_configured": "このカメラはすでに Reolink Intercom に連携されています。",
+      "already_in_progress": "このカメラは現在設定中です。",
+      "reconfigure_successful": "カメラの連携設定を更新しました。",
+      "addon_not_found": "検出された Reolink Intercom アドオンに接続できませんでした。"
+    },
+    "create_entry": {
+      "guided_dashboard": "[インターホンのダッシュボード](/intercom-home/doors)または[このカメラの画面](/intercom-home/doors?camera={camera_id})を開いてください。[セットアップ画面](/intercom-home/doors?setup=1)も利用できます。カメラごとにライブ映像を確認し、ドアベルを押して呼び出しが届くことと、双方向の音声が聞こえることを確認してください。\n\n来訪通知を受け取るには、**設定 → オートメーションとシーン → ブループリント**で「Reolink Intercom の来訪通知」から自動化を作成してください。来訪者センサー、インターホンの通話状態センサー、Companion App の端末を選択し、ドアベルをもう一度押して通知を確認してください。",
+      "guided_no_dashboard": "サイドバーまたは **設定 → アドオン**で Reolink Intercom を開いてください。カメラごとにライブ映像を確認し、ドアベルを押して呼び出しが届くことと、双方向の音声が聞こえることを確認してください。\n\n来訪通知を受け取るには、**設定 → オートメーションとシーン → ブループリント**で「Reolink Intercom の来訪通知」から自動化を作成してください。来訪者センサー、インターホンの通話状態センサー、Companion App の端末を選択し、ドアベルをもう一度押して通知を確認してください。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "calling": {"name": "インターホンの通話状態"},
+      "connectivity": {"name": "インターホンの接続状態"}
+    },
+    "button": {
+      "hangup": {"name": "インターホンの通話を終了"}
+    }
+  },
+  "services": {
+    "hangup": {
+      "name": "インターホンの通話を終了",
+      "description": "Reolink カメラで進行中のインターホン通話を終了します。",
+      "fields": {
+        "entity_id": {
+          "name": "Reolink カメラ",
+          "description": "Reolink Intercom に連携済みの既存カメラエンティティです。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "camera_missing": {"message": "連携先の Reolink カメラデバイスが見つかりません。"},
+    "camera_not_configured": {"message": "このカメラの Reolink Intercom 連携は読み込まれていません。"},
+    "untrusted_target": {"message": "Supervisor が Reolink Intercom アドオンを確認できませんでした。スラッグとホスト名が、インストール済みのローカルアドオンまたは公式リポジトリのアドオンと一致していることを確認してください。"},
+    "hangup_failed": {"message": "アドオンでこのカメラの通話を終了できませんでした。"}
+  }
+}

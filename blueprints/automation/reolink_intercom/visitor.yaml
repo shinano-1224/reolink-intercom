@@ -1,0 +1,57 @@
+blueprint:
+  name: Reolink Intercom の来訪通知
+  description: ドアベルが押されたときに通知を送り、タップで対応するドア画面を開きます。
+  domain: automation
+  input:
+    visitor_sensor:
+      name: 来訪センサー
+      description: Reolink 統合の来訪（Visitor）バイナリーセンサーを選びます。ドアベルが押されてオフからオンになると通知処理を開始します。
+      selector:
+        entity:
+          filter:
+            - integration: reolink
+              domain: binary_sensor
+    calling_sensor:
+      name: 呼び出しセンサー
+      description: Reolink Intercom 連携の呼び出し用バイナリーセンサーを選びます。camera_id 属性にはアドオンで設定したカメラ ID、visitor_entity_id 属性には上で選んだ来訪センサーのエンティティ ID が必要です。
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    mobile_device:
+      name: 通知先の端末
+      description: Home Assistant に登録済みの Companion App 端末を選びます。
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+triggers:
+  - trigger: state
+    entity_id: !input visitor_sensor
+    from: "off"
+    to: "on"
+
+variables:
+  calling_sensor: !input calling_sensor
+
+actions:
+  - variables:
+      notification_url: >-
+        {%- set camera_id = state_attr(calling_sensor, 'camera_id') -%}
+        {%- set visitor_entity_id = state_attr(calling_sensor, 'visitor_entity_id') -%}
+        {%- if trigger is defined and trigger.entity_id is defined
+            and visitor_entity_id is string and visitor_entity_id == trigger.entity_id
+            and camera_id is string and camera_id is match('[a-z0-9]+(?:-[a-z0-9]+)*\\Z') -%}
+          /intercom-home/doors?camera={{ camera_id }}
+        {%- endif -%}
+  - condition: template
+    value_template: "{{ notification_url != '' }}"
+  - device_id: !input mobile_device
+    domain: mobile_app
+    type: notify
+    title: 来訪通知
+    message: ドアベルが押されました。
+    data:
+      url: "{{ notification_url }}"
+      clickAction: "{{ notification_url }}"

@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "addon_not_found": {
+        "title": "Reolink Intercom app not found",
+        "description": "Install Reolink Intercom 1.1.3 from the official repository or as a local app. Version 1.1.2 is also supported. Leave the app stopped if it still needs configuration, then try again. You can link a camera you already configured in the app using manual setup.",
+        "menu_options": {
+          "user": "Try automatic setup again",
+          "manual": "Set up manually"
+        }
+      },
+      "no_cameras": {
+        "title": "No Reolink cameras available to link",
+        "description": "Add a camera in the Reolink integration and enable its camera and visitor sensor. Only devices that are available to link appear here.",
+        "menu_options": {
+          "user": "Try automatic setup again",
+          "manual": "Set up manually"
+        }
+      },
+      "select_cameras": {
+        "title": "Choose Reolink cameras",
+        "description": "Choose the cameras to use with Reolink Intercom. Each camera is paired with its visitor sensor.",
+        "data": {
+          "cameras": "Reolink cameras",
+          "manual_setup": "Set up manually"
+        }
+      },
+      "confirm": {
+        "title": "Review and approve camera setup",
+        "description": "**{addon_name}** (slug `{addon_slug}`, host `{addon_host}`, media IP `{ice_ip}`)\n\nSupervisor verified the app's origin as `{addon_origin}`.\n\n{mappings}\n\nConfirm to send the selected cameras’ Reolink usernames and passwords to this app. Setup starts or restarts the app and may reuse an existing camera ID.",
+        "data": {
+          "confirm": "Send camera credentials and set up these cameras",
+          "dashboard": "Set up the Intercom dashboard",
+          "blueprint": "Install the visitor notification blueprint",
+          "manual_setup": "Set up manually"
+        },
+        "data_description": {
+          "dashboard": "Add the Intercom dashboard so you can answer calls in Home Assistant.",
+          "blueprint": "Install the blueprint. To receive alerts, create an automation from it and choose a phone."
+        }
+      },
+      "manual": {
+        "title": "Link a camera manually",
+        "data": {
+          "camera_entity_id": "Reolink camera",
+          "visitor_entity_id": "Reolink visitor sensor",
+          "camera_id": "Camera ID in the add-on",
+          "addon_slug": "Add-on slug",
+          "host": "App internal hostname",
+          "control_token": "Control token"
+        },
+        "data_description": {
+          "control_token": "Use the control token configured in the add-on."
+        },
+        "description": "Configure the camera in the installed local Reolink Intercom app or the app from the official repository. Then enter its Supervisor slug, internal hostname and control token."
+      },
+      "reconfigure": {
+        "title": "Update the Reolink camera link",
+        "data": {
+          "camera_entity_id": "Reolink camera",
+          "visitor_entity_id": "Reolink visitor sensor",
+          "camera_id": "Camera ID in the add-on",
+          "addon_slug": "Add-on slug",
+          "host": "App internal hostname",
+          "control_token": "Control token"
+        },
+        "data_description": {
+          "control_token": "Enter the control token if you change the app slug or hostname. Leave blank to keep the current token for the same verified app."
+        }
+      },
+      "reconfigure_group": {
+        "title": "Update Intercom group settings",
+        "description": "Choose the shared dashboard and blueprint settings for the linked cameras.",
+        "data": {
+          "dashboard": "Set up the Intercom dashboard",
+          "blueprint": "Install the visitor notification blueprint"
+        },
+        "data_description": {
+          "dashboard": "Add the Intercom dashboard so you can answer calls in Home Assistant.",
+          "blueprint": "Install the blueprint. To receive alerts, create an automation from it and choose a phone."
+        }
+      }
+    },
+    "error": {
+      "invalid_camera": "Select an enabled camera on an existing Reolink device.",
+      "invalid_visitor": "Select the enabled visitor sensor on the same Reolink device.",
+      "invalid_camera_id": "Enter a lowercase camera ID using letters, digits and hyphens.",
+      "camera_not_found": "The add-on did not list this camera ID.",
+      "invalid_addon_slug": "Enter the Supervisor slug for the installed app. Use local_reolink_intercom for a local app or the official app's slug beginning with its eight-character repository ID.",
+      "invalid_host": "Enter the app's internal hostname. It matches the Supervisor slug with each underscore changed to a hyphen.",
+      "untrusted_target": "Supervisor could not verify this Reolink Intercom app. Check that its slug and hostname match an installed local app or an app from the official repository.",
+      "invalid_token": "Enter a control token with at least 32 printable ASCII characters and no spaces.",
+      "invalid_auth": "The app rejected authorization. Check the app configuration and try again.",
+      "cannot_connect": "Could not connect to the Reolink Intercom app.",
+      "no_selection": "Choose at least one Reolink camera.",
+      "confirmation_required": "Approve sending the camera credentials to continue.",
+      "blueprint_requires_dashboard": "Enable the Intercom dashboard so visitor notifications can link to the camera.",
+      "conflict": "A selected camera or its ID is already linked to Reolink Intercom.",
+      "busy": "The app is busy. Try again in a moment.",
+      "setup_failed": "The app could not finish setup. Try again or set up the camera manually."
+    },
+    "abort": {
+      "already_configured": "This camera is already linked to Reolink Intercom.",
+      "already_in_progress": "Setup for this camera is already in progress.",
+      "reconfigure_successful": "The camera link was updated.",
+      "addon_not_found": "The announced Reolink Intercom app was not available."
+    },
+    "create_entry": {
+      "guided_dashboard": "Open the [Intercom dashboard](/intercom-home/doors) or [test this camera](/intercom-home/doors?camera={camera_id}). You can also open the [setup view](/intercom-home/doors?setup=1). For each camera, check live video, press the doorbell and verify the incoming call, then test audio in both directions.\n\nTo receive visitor notifications, open **Settings → Automations & scenes → Blueprints** and create an automation from the Reolink Intercom visitor blueprint. Choose the visitor sensor, the Intercom calling sensor and a Companion App device. Press the doorbell again to test the notification.",
+      "guided_no_dashboard": "Open the Reolink Intercom app from the sidebar or from **Settings → Apps**. For each camera, check live video, press the doorbell and verify the incoming call, then test audio in both directions.\n\nTo receive visitor notifications, open **Settings → Automations & scenes → Blueprints** and create an automation from the Reolink Intercom visitor blueprint. Choose the visitor sensor, the Intercom calling sensor and a Companion App device. Press the doorbell again to test the notification."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "calling": {"name": "Intercom calling"},
+      "connectivity": {"name": "Intercom connectivity"}
+    },
+    "button": {
+      "hangup": {"name": "Hang up intercom"}
+    }
+  },
+  "services": {
+    "hangup": {
+      "name": "Hang up intercom",
+      "description": "End active intercom talk sessions for a Reolink camera.",
+      "fields": {
+        "entity_id": {
+          "name": "Reolink camera",
+          "description": "The existing camera entity linked to Reolink Intercom."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "camera_missing": {"message": "The linked Reolink camera device could not be found."},
+    "camera_not_configured": {"message": "Reolink Intercom is not loaded for this camera."},
+    "untrusted_target": {"message": "Supervisor could not verify this Reolink Intercom app. Check that its slug and hostname match an installed local app or an app from the official repository."},
+    "hangup_failed": {"message": "The add-on could not end this camera's talk sessions."}
+  }
+}
